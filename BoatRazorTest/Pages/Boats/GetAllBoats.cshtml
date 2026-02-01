@@ -1,0 +1,30 @@
+﻿@page
+@using BoatRazorTest.Models
+@model GetAllBoatsModel
+@{
+}
+
+<h1>Boats</h1>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Type</th>
+            <th>Name</th>
+            <th>Year</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(Boat boat in Model._boats)
+        {
+            <tr>
+                <td>@boat.Id</td>
+                <td>@boat.Type</td>
+                <td>@boat.Name</td>
+                <td>@boat.Year</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-page="/Boats/CreateBoat" class="btn btn-primary">Create New Boat</a>
+
